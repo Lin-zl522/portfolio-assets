@@ -1,0 +1,56 @@
+[
+  {
+    "id": "exs", "series": "model", "name": "Ex-S Gundam",
+    "zh": "蓝白装甲从肩部向两侧展开。切换照片，可以对比胸甲细节和全身比例。",
+    "en": "Broad blue shoulder armor frames the white torso. Compare the close-up with the full silhouette.",
+    "images": ["exs-0.webp", "exs-1.webp"]
+  },
+  {
+    "id": "zeta", "series": "model", "name": "Zeta Gundam Head",
+    "zh": "木座上的独立头雕。灰白色面甲之间，以一小块透明蓝色零件作为视觉焦点。",
+    "en": "A head study on a wooden plinth. A small translucent blue insert breaks up the pale armor.",
+    "images": ["zeta-0.webp", "zeta-1.webp"]
+  },
+  {
+    "id": "sniper", "series": "model", "name": "GM Sniper Ver.BFT",
+    "zh": "深色涂装的狙击型机体。两张照片分别展示左右两侧的装甲和长枪轮廓。",
+    "en": "A dark-painted sniper build, photographed from both sides to show the armor and long rifle in profile.",
+    "images": ["sniper-0.webp", "sniper-1.webp"]
+  },
+  {
+    "id": "barbatos", "series": "model", "name": "Gundam Barbatos",
+    "zh": "用两种挥击姿态展示外露骨架、白色装甲和重型武器之间的关系。",
+    "en": "Two swinging poses show how the exposed frame carries the white armor and oversized weapon.",
+    "images": ["barbatos-0.webp", "barbatos-1.webp"]
+  },
+  {
+    "id": "bus", "series": "object", "name": "Nowhere Bus",
+    "zh": "把一段巴士车厢做成微缩场景。并排的座椅、窗框和底座保留了车厢的纵深。",
+    "en": "A miniature slice of a bus interior. Repeated seats and window frames give the scene its depth.",
+    "images": ["bus-0.webp", "bus-1.webp"]
+  },
+  {
+    "id": "unicorn", "series": "model", "name": "Unicorn Gundam",
+    "zh": "深灰背景上的白色机体。两种站姿展示了装甲分件和盾牌的轮廓。",
+    "en": "White armor against charcoal. Two standing poses reveal the panel breaks and the outline of the shield.",
+    "images": ["unicorn-0.webp", "unicorn-1.webp"]
+  },
+  {
+    "id": "turna", "series": "model", "name": "Turn A Gundam",
+    "zh": "侧身与正面两种视角，展示弧形肩甲和红白盾牌。",
+    "en": "Side and front views of the curved shoulder armor and the red-and-white shield.",
+    "images": ["turna-0.webp", "turna-1.webp"]
+  },
+  {
+    "id": "coins", "series": "object", "name": "TCG Coins · YGO",
+    "zh": "一组桌面卡牌指示物。每枚圆片用不同的线刻图案区分。",
+    "en": "A set of tabletop card game counters, each distinguished by its own line illustration.",
+    "images": ["coins-0.webp", "coins-1.webp"]
+  },
+  {
+    "id": "blade", "series": "object", "name": "Biwon Blade",
+    "zh": "道具模型的握柄与展开形态。绿色和红色细节标出灰白外壳上的结构转折。",
+    "en": "The handle and extended form of a prop model, with green and red accents along the gray shell.",
+    "images": ["blade-0.webp", "blade-1.webp"]
+  }
+]
