@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import profileText from "../profile.txt?raw";
+import brandLogo from "../UI/预定调和_Logo_宽.png";
 
 type CategoryKey = "architecture" | "robotic" | "model" | "illustration" | "goods";
 type ImageType = "main" | "render" | "document" | "model" | "site" | "axon" | "plan" | "section" | "diagram" | "process" | "unknown";
@@ -85,7 +86,7 @@ const baseCategories: Category[] = [
   { key: "goods", title: { zh: "产品", en: "Goods" }, coverStem: "Goods_cover", image: assetUrl("Goods_cover.JPEG") },
 ];
 const ui = {
-  logo: assetUrl("UI/预定调和_Logo_宽.png"),
+  logo: brandLogo,
   back: assetUrl("UI/UI_Back.png"),
   portrait: assetUrl("UI/头像.png"),
   font: assetUrl("UI/Sofia Pro Regular.ttf"),
@@ -568,8 +569,9 @@ function Header({ showBack, onBack, lang, onLanguage }: { showBack: boolean; onB
                 <img src={ui.back} alt="Back" className="h-11 rotate-180" />
               </motion.button>
             ) : (
-              <motion.a key="logo" href="/shop" className="absolute inset-0 flex items-center justify-center px-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-                <img src={ui.logo} alt="Pre+Established Harmony" className="h-[26px] brightness-0 invert" />
+              <motion.a key="logo" href={lang === "en" ? "/en/shop" : "/cn/shop"} aria-label={lang === "en" ? "Pre+Established Harmony Shop" : "Pre+Established Harmony 商店"} className="absolute inset-0 flex items-center justify-center gap-2 px-3 hover:bg-black/10" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+                <img src={ui.logo} alt="Pre+Established Harmony" className="min-w-0 w-[135px] brightness-0 invert" />
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" className="shrink-0" aria-hidden="true"><path d="M4 8h16l1 13H3L4 8ZM8 10V6a4 4 0 0 1 8 0v4"/></svg>
               </motion.a>
             )}
           </AnimatePresence>
