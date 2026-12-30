@@ -13,6 +13,7 @@ async function readSettings(env, defaults, products) {
   const rules = row ? JSON.parse(row.rules) : defaults;
   if (!validRules(rules, products)) throw Error("Bad settings");
   return { rules, revision: row?.revision ?? 0, payment: enabled(env) ? env.PAYPAL_MODE : "off",
+    storage: env.SHOP_DB ? "database" : "file",
     online: Boolean(env.SHOP_DB && env.SHOP_ADMIN_KEY?.length >= 32) };
 }
 

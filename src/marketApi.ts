@@ -1,6 +1,6 @@
 import defaults from "../shop-markets.json";
 export type Rules = { direct: Record<string,number>; prices: Record<string,number> };
-export type Settings = { rules: Rules; revision: number; payment: "off" | "sandbox" | "live"; online: boolean };
+export type Settings = { rules: Rules; revision: number; payment: "off" | "sandbox" | "live"; online: boolean; storage?: "database" | "file" };
 export const fallback: Settings = { rules: defaults, revision: 0, payment: "off", online: false };
 
 export async function api(action: string, data?: object, key?: string) {

@@ -73,7 +73,11 @@ export default function ShopAdmin() {
   return <main className="markets">
     <header><img src={logo} alt="Pre+Established Harmony"/><a href="/cn/shop">查看商店</a></header>
     <h1>销售设置</h1>
-    {busy && !unlocked ? <p>读取设置中…</p> : locked ? <form onSubmit={e => { e.preventDefault(); submit(); }}>
+    {busy && !unlocked ? <p>读取设置中…</p> : offline && !["localhost", "127.0.0.1", "[::1]"].includes(location.hostname) ?
+      <p role="alert">暂时无法读取销售设置。<button onClick={() => location.reload()}>重新连接</button></p> :
+      settings.storage === "database" && !settings.online ?
+      <p role="alert">数据库已连接，在线编辑已锁定。请在 Cloudflare 生产环境中设置至少 32 个字符的管理密钥，保存后重新部署。</p> :
+      locked ? <form onSubmit={e => { e.preventDefault(); submit(); }}>
       <label>管理密钥 <input type="password" autoComplete="current-password" required value={key} onChange={e => setKey(e.target.value)}/></label>
       <button className="save">登录</button><p role="status">{message}</p>
     </form> : <>

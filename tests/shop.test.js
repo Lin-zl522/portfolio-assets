@@ -40,6 +40,20 @@ test("countries, bilingual search, defaults, free shipping and price bounds", ()
   assert.equal(validRules({ direct: { US: -1 }, prices: {} }, []), false);
 });
 
+test("database status before first save and admin key requirements", async () => {
+  const {env, call} = fixture();
+  const current = await (await call("markets")).json();
+  assert.equal(current.storage, "database");
+  assert.equal(current.online, true);
+  assert.equal(current.revision, 0);
+  assert.equal((await call("admin", {read:true}, key)).status, 200);
+  env.SHOP_ADMIN_KEY = "x".repeat(31);
+  assert.equal((await (await call("markets")).json()).online, false);
+  assert.equal((await call("admin", {read:true}, env.SHOP_ADMIN_KEY)).status, 401);
+  delete env.SHOP_DB;
+  assert.equal((await (await call("markets")).json()).storage, "file");
+});
+
 test("protected writes, persisted settings and stale edits", async () => {
   const {call} = fixture();
   const edit = {rules, revision: 0};
