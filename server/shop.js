@@ -1,5 +1,3 @@
-import defaults from "../shop-markets.json" with { type: "json" };
-import products from "../shop-products.json" with { type: "json" };
 import { validRules, quote } from "../src/markets.js";
 
 const reply = (data, status = 200) => Response.json(data, {
@@ -10,7 +8,7 @@ const live = env => env.PAYPAL_MODE === "live";
 const enabled = env => Boolean(env.PAYPAL_CLIENT_ID && env.PAYPAL_SECRET &&
   ["sandbox", "live"].includes(env.PAYPAL_MODE));
 
-async function readSettings(env) {
+async function readSettings(env, defaults, products) {
   const row = await env.SHOP_DB?.prepare("SELECT rules, revision FROM shop_settings WHERE id = 1").first();
   const rules = row ? JSON.parse(row.rules) : defaults;
   if (!validRules(rules, products)) throw Error("Bad settings");
@@ -46,7 +44,7 @@ async function paypal(env) {
 }
 
 const usd = cents => ({ currency_code: "USD", value: (cents / 100).toFixed(2) });
-async function checkout(action, body, settings, env, url) {
+async function checkout(action, body, settings, env, url, products) {
   if (!enabled(env)) return fail("disabled", 403);
   const { country, id, nonce, token, total } = body;
   const product = products.find(p => p.id === id);
@@ -90,11 +88,11 @@ async function checkout(action, body, settings, env, url) {
   return reply({ paid: true, receipt: capture.id });
 }
 
-export async function handle({ request, env, params }) {
+export async function handle({ request, env, params }, defaults, products) {
   const url = new URL(request.url);
   const action = params.action;
   try {
-    if (action === "markets" && request.method === "GET") return reply(await readSettings(env));
+    if (action === "markets" && request.method === "GET") return reply(await readSettings(env, defaults, products));
     if (request.method !== "POST" || request.headers.get("Origin") !== url.origin ||
       request.headers.get("Content-Type")?.split(";")[0] !== "application/json") return fail("forbidden", 403);
     if (action === "admin" && !(await authorized(request, env))) return fail("unauthorized", 401);
@@ -104,7 +102,7 @@ export async function handle({ request, env, params }) {
     let body;
     try { body = JSON.parse(text); } catch { return fail("invalid"); }
     if (!body || typeof body !== "object") return fail("invalid");
-    const settings = await readSettings(env);
+    const settings = await readSettings(env, defaults, products);
     if (action === "admin") {
       if (!settings.online) return fail("disabled", 503);
       if (body.read) return reply(settings);
@@ -116,7 +114,7 @@ export async function handle({ request, env, params }) {
       if (!result.meta.changes) return fail("conflict", 409);
       return reply({ ...settings, rules: body.rules, revision: body.revision + 1 });
     }
-    if (action === "create" || action === "capture") return await checkout(action, body, settings, env, url);
+    if (action === "create" || action === "capture") return await checkout(action, body, settings, env, url, products);
     return fail("notFound", 404);
   } catch { return fail("unavailable", 503); }
 }

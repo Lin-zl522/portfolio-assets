@@ -4,6 +4,8 @@ import { DatabaseSync } from "node:sqlite";
 import { readFileSync } from "node:fs";
 import { timingSafeEqual } from "node:crypto";
 import { handle } from "../server/shop.js";
+import defaults from "../shop-markets.json" with { type: "json" };
+import products from "../shop-products.json" with { type: "json" };
 import { codes, searchRegions, quote, validRules } from "../src/markets.js";
 
 const rules = { direct: { JP: 1250, US: 0 }, prices: { bus: 8000 } };
@@ -23,7 +25,7 @@ function fixture() {
       headers: { Origin: source, Authorization: "Bearer " + password, "Content-Type": "application/json" },
       body: body && JSON.stringify(body)
     });
-    return handle({ request, env, params: { action } });
+    return handle({ request, env, params: { action } }, defaults, products);
   }
   return { env, call };
 }
