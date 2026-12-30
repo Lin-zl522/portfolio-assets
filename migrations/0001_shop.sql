@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS shop_settings (
+  id INTEGER PRIMARY KEY CHECK(id = 1),
+  revision INTEGER NOT NULL,
+  rules TEXT NOT NULL
+);

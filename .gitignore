@@ -2,4 +2,7 @@ node_modules/
 dist/
 .vite/
 *.log
+.dev.vars*
+.env*
+.wrangler/
 
